@@ -1,0 +1,14 @@
+/.build/
+/dist/
+/MouseLite*/
+/config/
+/modules/
+/target/
+*.exe
+*.dll
+*.log
+*.bak
+*.lnk
+*.pfx
+*.key
+.env*

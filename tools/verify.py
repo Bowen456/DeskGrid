@@ -17,6 +17,7 @@ URL = f"https://github.com/{REPO}.git"
 FILES = """
 .gitattributes .gitignore AGENTS.md README.md assets/DeskGrid.ico
 build.ps1 test.ps1 upstream.patch tools/verify.py tests/PreviewTests.cs
+third_party/PecoFence/LICENSE third_party/PecoFence/NOTICE
 src/ArchiveEngine.cs src/ArchiveStyle.cs src/ArchiveWindow.cs
 src/FolderPicker.cs src/QuickPreview.cs
 """.split()
@@ -118,8 +119,9 @@ def publish(head, tested, message):
         return json.loads(subprocess.check_output([gh, "api", "--hostname", "github.com", endpoint], cwd=ROOT))
     require(api("user")["login"] == "Bowen456", "Unexpected GitHub account")
     repo = api("repos/" + REPO)
-    require(repo["private"] is True and repo["full_name"] == REPO and repo["id"] == 1506767928,
-            "Destination is not the expected private repository")
+    require(repo["private"] is False and repo["visibility"] == "public"
+            and repo["full_name"] == REPO and repo["id"] == 1506767928,
+            "Destination is not the expected public repository")
     require(preflight() == head and snapshot() == tested, "Files or HEAD changed during tests. Run again.")
     git("add", "--", *FILES)
     require(snapshot() == tested and not git("diff", "--name-only"), "Source changed during staging")
@@ -129,7 +131,7 @@ def publish(head, tested, message):
     # An earlier offline run may have committed successfully but failed to push.
     git("-c", "push.followTags=false", "push", "-u", "origin", commit + ":refs/heads/main")
     require(git("ls-remote", "origin", "refs/heads/main").split()[0] == commit, "Remote verification failed")
-    print(f"Verified private sync: {REPO} main {commit}")
+    print(f"Verified public sync: {REPO} main {commit}")
 
 
 def main():

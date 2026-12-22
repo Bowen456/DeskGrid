@@ -67,10 +67,12 @@ Windows 10/11 x64 开发版。双击构建目录中的 `DeskGrid.exe`，程序�
 
 桌面层源自 PecoFence 的 `0f8f73ee54eeeb8d323729e627d461e1d4c7e0ad`，采用 Apache-2.0 许可证。本项目在 `upstream.patch` 中记录增加归档菜单、保存独立配置及调整默认设置的改动，归档实现位于 `src`。[PecoFence 源码](https://github.com/DayuanJiang/PecoFence/tree/0f8f73ee54eeeb8d323729e627d461e1d4c7e0ad)
 
-## 开发测试与私有同步
+PecoFence 的[许可证](third_party/PecoFence/LICENSE)和[版权声明](third_party/PecoFence/NOTICE)随源码提供。
+
+## 开发测试与公开同步
 
 使用 Windows x64、Git、Python 3.10+、Rust MSVC 和 Windows SDK。首次检出后先执行 `./build.ps1` 准备上游源码。执行 `./test.ps1` 可单独运行桌面格和核心库的 Rust 测试以及 C# 快速预览测试。指定源码目录时使用 `-UpstreamRoot`。测试前后都会检查源码与补丁是否一致。
 
-本机使用项目级 Git 配置 `git config --local deskgrid.autosync true` 启用同步，其他检出默认关闭。需已登录的 GitHub CLI 和 Git 推送权限。开启后，完整构建会调用测试脚本。测试通过后仅向指定私有仓库的 main 分支提交和推送审核清单内的文件，并核对提交号。没有新改动时不创建空提交。推送失败可重新执行测试，远端有冲突时不会强制覆盖。
+本机使用项目级 Git 配置 `git config --local deskgrid.autosync true` 启用同步，其他检出默认关闭。需已登录的 GitHub CLI 和 Git 推送权限。开启后，完整构建会调用测试脚本。测试通过后仅向公开仓库 [Bowen456/DeskGrid](https://github.com/Bowen456/DeskGrid) 的 main 分支提交和推送审核清单内的文件，并核对提交号。没有新改动时不创建空提交。推送失败可重新执行测试，远端有冲突时不会强制覆盖。
 
 单次仅测试使用 `./test.ps1 -NoSync`。仅构建使用 `./build.ps1 -NoSync`。关闭自动同步使用 `git config --local deskgrid.autosync false`。单独调用 cargo、仅整理构建产物或直接保存文件不会触发同步。应用运行时没有后台同步进程。

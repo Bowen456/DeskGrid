@@ -12,3 +12,4 @@
 *.pfx
 *.key
 .env*
+__pycache__/

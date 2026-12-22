@@ -4,6 +4,7 @@ param(
     [string] $RustToolchain = 'stable-x86_64-pc-windows-msvc',
     [string] $ThirdPartyNotice,
     [string] $Cargo = 'cargo',
+    [switch] $NoSync,
     [Alias('PackageOnly')][switch] $StageOnly
 )
 
@@ -94,3 +95,8 @@ else {
 
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.md') -Destination $OutputFolder -Force
 Write-Output "Created $OutputFolder"
+
+if (-not $StageOnly -and -not $NoSync -and
+    (git -C $PSScriptRoot config --local --bool --default=false deskgrid.autosync) -eq 'true') {
+    & (Join-Path $PSScriptRoot 'test.ps1') -UpstreamRoot $UpstreamRoot
+}
